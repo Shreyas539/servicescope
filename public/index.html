@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServiceScope &middot; Incident Impact Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/vis-network@9.1.9/styles/vis-network.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="rail">
+      <div class="rail-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <circle cx="16" cy="16" r="3" fill="var(--accent-critical)"/>
+            <circle cx="16" cy="16" r="8.5" fill="none" stroke="var(--accent-critical)" stroke-width="1.3" opacity="0.55"/>
+            <circle cx="16" cy="16" r="14" fill="none" stroke="var(--border-bright)" stroke-width="1.2" opacity="0.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">ServiceScope</div>
+          <div class="brand-sub">incident impact analyzer</div>
+        </div>
+      </div>
+
+      <nav class="rail-nav" aria-label="Views">
+        <button class="nav-item is-active" data-view="overview"><span class="nav-index">01</span> Overview</button>
+        <button class="nav-item" data-view="impact"><span class="nav-index">02</span> Incident impact</button>
+        <button class="nav-item" data-view="explorer"><span class="nav-index">03</span> Dependency explorer</button>
+        <button class="nav-item" data-view="path"><span class="nav-index">04</span> Path finder</button>
+        <button class="nav-item" data-view="teams"><span class="nav-index">05</span> Team view</button>
+        <button class="nav-item" data-view="infra"><span class="nav-index">06</span> Infrastructure</button>
+        <button class="nav-item" data-view="cycles"><span class="nav-index">07</span> Circular deps</button>
+      </nav>
+
+      <div class="rail-search">
+        <label for="global-search">Search the architecture</label>
+        <input id="global-search" type="text" placeholder="e.g. payment-service" autocomplete="off" />
+        <div id="global-search-results" class="search-results" hidden></div>
+      </div>
+
+      <div class="rail-stats" id="rail-stats" aria-live="polite">
+        <div class="stat-skel"></div>
+      </div>
+
+      <div class="rail-status" id="conn-status">Checking connection&hellip;</div>
+    </aside>
+
+    <main class="stage">
+      <header class="stage-header">
+        <h1 id="view-title">Overview</h1>
+        <p id="view-subtitle" class="muted">Understand your microservice architecture — and what breaks before it does.</p>
+      </header>
+
+      <div id="view-root" class="view-root"></div>
+    </main>
+
+    <aside class="drawer" id="drawer" hidden>
+      <button class="drawer-close" id="drawer-close" aria-label="Close">&times;</button>
+      <div id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
