@@ -203,7 +203,7 @@ to deploy separately.
 
 ## 9. Keeping the instance alive
 
-Demo link -- https://servicescope.onrender.com
+Demo link -- https://servicescope-1.onrender.com/
 
 Per the assignment, the CognoDB `c0` instance backing the demo link above
 will be kept running until a decision is made on this submission.
